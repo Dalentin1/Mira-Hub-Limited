@@ -1,0 +1,36 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Property {
+  id           String   @id @default(cuid())
+  title        String
+  description  String
+  price        Float
+  location     String
+  features     String[]
+  images       String[]
+  videos       String[]
+  documents    String[]
+  type         String // 'real-estate' | 'airbnb'
+  status       String // 'available' | 'sold' | 'rented'
+  
+  // Real Estate specifics
+  propertyType String? // 'house' | 'land' | 'commercial'
+  area         String?
+  
+  // Shared specifics
+  bedrooms     Int?
+  bathrooms    Int?
+  
+  // Airbnb specifics
+  guests       Int?
+  amenities    String[]
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

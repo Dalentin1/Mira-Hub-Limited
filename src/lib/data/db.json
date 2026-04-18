@@ -1,0 +1,130 @@
+{
+    "properties": [
+        {
+            "id": "re-001",
+            "title": "Luxury 5-Bedroom Detached Duplex",
+            "description": "Experience unparalleled luxury in this exquisite 5-bedroom detached duplex located in the heart of Lekki Phase 1. Features include a fully fitted kitchen, swimming pool, boys quarters, and 24/7 security in a serene gated estate.",
+            "price": 350000000,
+            "location": "Lekki Phase 1, Lagos",
+            "features": [
+                "Swimming Pool",
+                "Fitted Kitchen",
+                "Boys Quarters",
+                "Ample Parking",
+                "CCTV Security"
+            ],
+            "images": [
+                "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+                "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+                "https://images.unsplash.com/photo-1628611225249-6c3c7c689552?auto=format&fit=crop&w=1200&q=80"
+            ],
+            "type": "real-estate",
+            "propertyType": "house",
+            "status": "available",
+            "bedrooms": 5,
+            "bathrooms": 6,
+            "area": "800 sqm"
+        },
+        {
+            "id": "re-002",
+            "title": "Modern 4-Bedroom Terrace",
+            "description": "Brand new, architecturally designed 4-bedroom terrace house in Victoria Island. Perfect for a growing family or as a premium investment property. High-end finishes throughout.",
+            "price": 280000000,
+            "location": "Victoria Island, Lagos",
+            "features": [
+                "En-suite Rooms",
+                "Gym",
+                "Smart Home Features",
+                "Treated Water"
+            ],
+            "images": [
+                "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+                "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80"
+            ],
+            "type": "real-estate",
+            "propertyType": "house",
+            "status": "available",
+            "bedrooms": 4,
+            "bathrooms": 4,
+            "area": "450 sqm"
+        },
+        {
+            "id": "re-003",
+            "title": "Prime Commercial Land",
+            "description": "Strategically located commercial plot facing the major expressway. Ideal for a shopping mall, office complex, or hotel. All documents (C of O) are intact and verifiable.",
+            "price": 150000000,
+            "location": "Ikoyi, Lagos",
+            "features": [
+                "C of O",
+                "Fenced & Gated",
+                "Dry Land",
+                "Expressway Facing"
+            ],
+            "images": [
+                "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80"
+            ],
+            "type": "real-estate",
+            "propertyType": "land",
+            "status": "available",
+            "area": "2000 sqm"
+        },
+        {
+            "id": "ab-001",
+            "title": "The Oasis - 2 Bedroom Luxury Apartment",
+            "description": "A stunning, fully furnished 2-bedroom short-let apartment perfect for vacations, business trips, or a weekend getaway. Enjoy uninterrupted power, fast Wi-Fi, and premium Netflix streaming.",
+            "price": 150000,
+            "location": "Ikate, Lekki",
+            "features": [
+                "24/7 Power",
+                "Fast Wi-Fi",
+                "Netflix",
+                "Housekeeping",
+                "Swimming Pool"
+            ],
+            "images": [
+                "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80",
+                "https://images.unsplash.com/photo-1502672260266-1c1de2d96674?auto=format&fit=crop&w=1200&q=80",
+                "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80"
+            ],
+            "type": "airbnb",
+            "status": "available",
+            "bedrooms": 2,
+            "bathrooms": 2,
+            "guests": 4,
+            "amenities": [
+                "Air Conditioning",
+                "Washing Machine",
+                "Microwave",
+                "Smart TV"
+            ]
+        },
+        {
+            "id": "ab-002",
+            "title": "Skyview Studio Penthouse",
+            "description": "Experience the city skyline from this gorgeous studio penthouse. Perfect for solo travelers or couples. Beautifully decorated by our in-house interior design team.",
+            "price": 85000,
+            "location": "Victoria Island, Lagos",
+            "features": [
+                "City View",
+                "Private Balcony",
+                "Smart Space",
+                "24/7 Power"
+            ],
+            "images": [
+                "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?auto=format&fit=crop&w=1200&q=80",
+                "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80"
+            ],
+            "type": "airbnb",
+            "status": "available",
+            "bedrooms": 1,
+            "bathrooms": 1,
+            "guests": 2,
+            "amenities": [
+                "Air Conditioning",
+                "Smart TV",
+                "Mini Fridge",
+                "Coffee Maker"
+            ]
+        }
+    ]
+}

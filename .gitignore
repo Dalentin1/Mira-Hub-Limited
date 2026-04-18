@@ -20,6 +20,10 @@
 # production
 /build
 
+# db files
+*.sqlite
+*.sqlite-journal
+
 # misc
 .DS_Store
 *.pem
@@ -35,7 +39,17 @@ yarn-error.log*
 
 # vercel
 .vercel
+.vercel/
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

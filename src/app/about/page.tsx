@@ -1,15 +1,19 @@
 import { ShieldCheck, Target, Users, Award } from 'lucide-react';
 import Link from 'next/link';
+import Image from "next/image";
 
 export default function AboutPage() {
     return (
         <div className="flex flex-col w-full min-h-screen">
             {/* Hero Section */}
             <section className="relative h-[60vh] md:h-[70vh] w-full">
-                <img
+                <Image
                     src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80"
                     alt="About Mira Hub"
-                    className="w-full h-full object-cover"
+                    fill
+                    priority
+                    sizes="100vw"
+                    className="object-cover"
                 />
                 <div className="absolute inset-0 bg-linear-to-r from-gray-900/90 to-gray-900/40"></div>
 

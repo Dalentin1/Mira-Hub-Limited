@@ -131,7 +131,7 @@ export default function AddPropertyPage() {
               name="title"
               type="text"
               placeholder="e.g. Luxury 4 Bedroom Duplex"
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
             />
           </div>
 
@@ -144,7 +144,7 @@ export default function AddPropertyPage() {
               name="location"
               type="text"
               placeholder="e.g. Lekki Phase 1"
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
             />
           </div>
 
@@ -157,7 +157,7 @@ export default function AddPropertyPage() {
               name="price"
               type="number"
               placeholder="Amount in Naira"
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
             />
           </div>
         </div>
@@ -172,7 +172,7 @@ export default function AddPropertyPage() {
             name="description"
             rows={5}
             placeholder="Describe the property..."
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
           ></textarea>
         </div>
 
@@ -185,7 +185,7 @@ export default function AddPropertyPage() {
               </label>
               <select
                 name="propertyType"
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
               >
                 <option value="house">House / Duplex</option>
                 <option value="land">Land</option>
@@ -202,7 +202,7 @@ export default function AddPropertyPage() {
               name="bedrooms"
               type="number"
               defaultValue="0"
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
             />
           </div>
 
@@ -214,7 +214,7 @@ export default function AddPropertyPage() {
               name="bathrooms"
               type="number"
               defaultValue="0"
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
             />
           </div>
 
@@ -227,7 +227,7 @@ export default function AddPropertyPage() {
                 name="area"
                 type="text"
                 placeholder="Optional"
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
               />
             </div>
           )}
@@ -241,7 +241,7 @@ export default function AddPropertyPage() {
                 name="guests"
                 type="number"
                 defaultValue="2"
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
               />
             </div>
           )}
@@ -256,7 +256,7 @@ export default function AddPropertyPage() {
             name="features"
             type="text"
             placeholder="e.g. Swimming Pool, 24/7 Power, Fast Wi-Fi"
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
           />
         </div>
 
@@ -362,7 +362,7 @@ export default function AddPropertyPage() {
         <button
           disabled={isSubmitting || images.length === 0}
           type="submit"
-          className="w-full bg-(--brand-blue) text-white font-bold text-lg px-8 py-4 rounded-xl hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2 disabled:bg-blue-300 disabled:cursor-not-allowed"
+          className="w-full bg-[var(--brand-blue)] text-white font-bold text-lg px-8 py-4 rounded-xl hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2 disabled:bg-blue-300 disabled:cursor-not-allowed"
         >
           {isSubmitting ? (
             <Loader2 className="w-5 h-5 animate-spin" />

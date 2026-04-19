@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
+import Image from "next/image";
 import {
   Save,
   ImagePlus,
@@ -134,7 +135,7 @@ export default function EditPropertyPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <Loader2 className="w-8 h-8 animate-spin text-(--brand-blue)" />
+        <Loader2 className="w-8 h-8 animate-spin text-[var(--brand-blue)]" />
       </div>
     );
   }
@@ -189,7 +190,7 @@ export default function EditPropertyPage() {
               name="title"
               type="text"
               defaultValue={property?.title || ""}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
             />
           </div>
 
@@ -202,7 +203,7 @@ export default function EditPropertyPage() {
               name="location"
               type="text"
               defaultValue={property?.location || ""}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
             />
           </div>
 
@@ -215,7 +216,7 @@ export default function EditPropertyPage() {
               name="price"
               type="number"
               defaultValue={property?.price || 0}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
             />
           </div>
         </div>
@@ -230,7 +231,7 @@ export default function EditPropertyPage() {
             name="description"
             rows={5}
             defaultValue={property?.description || ""}
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
           ></textarea>
         </div>
 
@@ -242,7 +243,7 @@ export default function EditPropertyPage() {
           <select
             name="status"
             defaultValue={property?.status || "available"}
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
           >
             <option value="available">Available</option>
             <option value="sold">Sold</option>
@@ -260,7 +261,7 @@ export default function EditPropertyPage() {
               <select
                 name="propertyType"
                 defaultValue={property?.propertyType || ""}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
               >
                 <option value="house">House / Duplex</option>
                 <option value="land">Land</option>
@@ -277,7 +278,7 @@ export default function EditPropertyPage() {
               name="bedrooms"
               type="number"
               defaultValue={property?.bedrooms || 0}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
             />
           </div>
 
@@ -289,7 +290,7 @@ export default function EditPropertyPage() {
               name="bathrooms"
               type="number"
               defaultValue={property?.bathrooms || 0}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
             />
           </div>
 
@@ -302,7 +303,7 @@ export default function EditPropertyPage() {
                 name="area"
                 type="text"
                 defaultValue={property?.area || ""}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
               />
             </div>
           )}
@@ -316,7 +317,7 @@ export default function EditPropertyPage() {
                 name="guests"
                 type="number"
                 defaultValue={property?.guests || 2}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
               />
             </div>
           )}
@@ -331,7 +332,7 @@ export default function EditPropertyPage() {
             name="features"
             type="text"
             defaultValue={(property?.features || []).join(", ")}
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
           />
         </div>
 
@@ -352,10 +353,11 @@ export default function EditPropertyPage() {
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                     {images.map((url, idx) => (
                       <div key={idx} className="relative group">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                        <Image
                           src={url}
                           alt={`Image ${idx}`}
+                          width={160}
+                          height={96}
                           className="w-full h-24 object-cover rounded-lg"
                         />
                         <button
@@ -460,7 +462,7 @@ export default function EditPropertyPage() {
                 <button
                   type="button"
                   onClick={() => open()}
-                  className="flex flex-col items-center justify-center p-4 bg-blue-50 text-(--brand-blue) rounded-xl hover:bg-blue-100 transition border border-transparent"
+                  className="flex flex-col items-center justify-center p-4 bg-blue-50 text-[var(--brand-blue)] rounded-xl hover:bg-blue-100 transition border border-transparent"
                 >
                   <ImagePlus className="w-8 h-8 mb-2" />
                   <span className="font-bold text-sm">Add Images</span>
@@ -522,7 +524,7 @@ export default function EditPropertyPage() {
         <button
           disabled={isSubmitting}
           type="submit"
-          className="w-full bg-(--brand-blue) text-white font-bold text-lg px-8 py-4 rounded-xl hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2 disabled:bg-blue-300 disabled:cursor-not-allowed"
+          className="w-full bg-[var(--brand-blue)] text-white font-bold text-lg px-8 py-4 rounded-xl hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2 disabled:bg-blue-300 disabled:cursor-not-allowed"
         >
           {isSubmitting ? (
             <Loader2 className="w-5 h-5 animate-spin" />

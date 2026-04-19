@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { getGalleryImages } from "@/lib/gallery";
 
 interface Gallery {
   id: string;
@@ -25,13 +27,9 @@ export default function ProjectGalleryModal({
   initialIndex = 0,
 }: ProjectGalleryModalProps) {
   const [activeIndex, setActiveIndex] = useState(initialIndex);
-
-  // Sync index when initialIndex changes or modal opens
-  useEffect(() => {
-    if (isOpen) {
-      setActiveIndex(initialIndex);
-    }
-  }, [isOpen, initialIndex]);
+  const allImages = gallery
+    ? getGalleryImages(gallery.featured_image, gallery.images)
+    : [];
 
   // Lock body scroll when open
   useEffect(() => {
@@ -47,10 +45,7 @@ export default function ProjectGalleryModal({
 
   if (!isOpen || !gallery) return null;
 
-  // Combine featured image and all other images into a single array, deduplicating
-  const allImages = Array.from(
-    new Set([gallery.featured_image, ...(gallery.images || [])].filter(Boolean))
-  );
+  const currentIndex = Math.min(activeIndex, Math.max(allImages.length - 1, 0));
 
   const handlePrevious = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -62,7 +57,7 @@ export default function ProjectGalleryModal({
     setActiveIndex((prev) => (prev === allImages.length - 1 ? 0 : prev + 1));
   };
 
-  const currentImage = allImages[activeIndex];
+  const currentImage = allImages[currentIndex];
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center">
@@ -92,16 +87,18 @@ export default function ProjectGalleryModal({
           {allImages.length > 1 && (
             <button
               onClick={handlePrevious}
-              className="absolute left-4 lg:left-12 w-14 h-14 rounded-full bg-black/50 hover:bg-[var(--brand-brown)] hover:text-white text-white backdrop-blur-md flex items-center justify-center transition-all shadow-2xl border border-white/20 z-20 pointer-events-auto"
-            >
-              <ChevronLeft className="w-10 h-10 -ml-1" />
-            </button>
+            className="absolute left-4 lg:left-12 w-14 h-14 rounded-full bg-black/50 hover:bg-[var(--brand-brown)] hover:text-white text-white backdrop-blur-md flex items-center justify-center transition-all shadow-2xl border border-white/20 z-20 pointer-events-auto"
+          >
+            <ChevronLeft className="w-10 h-10 -ml-1" />
+          </button>
           )}
 
-          <img
+          <Image
             src={currentImage}
-            alt={`${gallery.title} image ${activeIndex + 1}`}
-            className="max-w-full max-h-full object-contain drop-shadow-2xl transition-all duration-300 transform select-none pointer-events-auto"
+            alt={`${gallery.title} image ${currentIndex + 1}`}
+            fill
+            sizes="100vw"
+            className="object-contain drop-shadow-2xl transition-all duration-300 transform select-none pointer-events-auto"
           />
 
           {allImages.length > 1 && (

@@ -72,14 +72,14 @@ export function HeroCarousel() {
         ))}
       </div>
       {/* Tint overlay: same dark gradient in both modes for consistent look */}
-      <div className="absolute inset-0 bg-linear-to-br from-gray-900/90 via-(--brand-brown)/80 to-gray-900/90 z-1" />
+      <div className="absolute inset-0 bg-linear-to-br from-gray-900/90 via-[var(--brand-brown)]/80 to-gray-900/90 z-1" />
 
       {/* Main Content & Portrait Container (CSS Grid) */}
       <div className="relative z-20 container mx-auto px-4 md:px-12 lg:px-24 xl:px-32 h-full grid grid-cols-1 md:grid-cols-2 grid-rows-[auto_1fr] md:grid-rows-1 items-end pb-0 pt-8 md:pt-0 gap-y-4 md:gap-y-0">
         {/* Left Column: Marketing Text */}
         <div className="flex flex-col justify-start md:justify-center items-center md:items-start text-center md:text-left h-auto md:h-full pb-0 md:pb-0 z-20 md:pt-32 lg:pt-0 w-full mb-4 md:mb-0">
           <h1 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl 2xl:text-7xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight animate-fade-in-up max-w-[100%] md:max-w-none">
-            Your Best <span className="text-(--brand-accent)">Plug Ever</span>
+            Your Best <span className="text-[var(--brand-accent)]">Plug Ever</span>
           </h1>
           <p className="text-lg sm:text-xl md:text-base lg:text-lg xl:text-xl 2xl:text-2xl text-white dark:text-gray-900 mb-8 max-w-[95%] sm:max-w-sm md:max-w-[90%] xl:max-w-lg font-medium animate-fade-in-up delay-100 drop-shadow-lg">
             We help you buy houses and land, make flight reservations, beautify
@@ -88,7 +88,7 @@ export function HeroCarousel() {
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto animate-fade-in-up delay-200">
             <Link
               href="/services"
-              className="bg-(--brand-blue) text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-(--brand-accent) transition-all transform hover:-translate-y-1 shadow-xl shadow-blue-500/30 w-[95%] sm:w-auto text-center mx-auto sm:mx-0"
+              className="bg-[var(--brand-blue)] text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-[var(--brand-accent)] transition-all transform hover:-translate-y-1 shadow-xl shadow-blue-500/30 w-[95%] sm:w-auto text-center mx-auto sm:mx-0"
             >
               Explore Services
             </Link>

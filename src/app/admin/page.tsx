@@ -1,18 +1,20 @@
 import { getAllProperties, formatNaira } from "@/lib/data/properties";
 import { Building, Home, DollarSign, Activity } from "lucide-react";
 import Link from "next/link";
+import { db } from "@/lib/prisma";
+
+export const dynamic = "force-dynamic";
 
 async function getSubmissionCounts() {
   try {
-    const [contactRes, ticketingRes] = await Promise.all([
-      fetch("http://localhost:3000/api/contact"),
-      fetch("http://localhost:3000/api/ticketing"),
+    const [contactResult, ticketingResult] = await Promise.all([
+      db.query("SELECT COUNT(*) as count FROM contact_submission"),
+      db.query("SELECT COUNT(*) as count FROM ticketing_submission"),
     ]);
-
-    const contactData = await contactRes.json();
-    const ticketingData = await ticketingRes.json();
-
-    return (contactData.count || 0) + (ticketingData.count || 0);
+    return (
+      Number(contactResult.rows[0]?.count ?? 0) +
+      Number(ticketingResult.rows[0]?.count ?? 0)
+    );
   } catch (error) {
     console.error("Failed to fetch submission counts:", error);
     return 0;
@@ -47,7 +49,7 @@ export default async function AdminDashboard() {
       {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <div className="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm dark:shadow-none border border-gray-100 dark:border-gray-800 flex items-center gap-4">
-          <div className="bg-blue-50 dark:bg-gray-800 p-4 rounded-xl text-">
+          <div className="bg-blue-50 dark:bg-gray-800 p-4 rounded-xl text-[var(--brand-blue)]">
             <Home className="w-8 h-8" />
           </div>
           <div>
@@ -112,13 +114,13 @@ export default async function AdminDashboard() {
           <div className="flex gap-2">
             <Link
               href="/admin/properties/list"
-              className="text- px-4 py-2 rounded-lg font-medium hover:bg-blue-50 transition-colors"
+              className="text-[var(--brand-blue)] px-4 py-2 rounded-lg font-medium hover:bg-blue-50 transition-colors"
             >
               View All →
             </Link>
             <Link
               href="/admin/add"
-              className="bg- text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-600 transition-colors"
+              className="bg-[var(--brand-blue)] text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-600 transition-colors"
             >
               Add New
             </Link>

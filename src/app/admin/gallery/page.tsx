@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Save, ImagePlus, Loader2, Trash2, X } from "lucide-react";
+import Image from "next/image";
+import { Save, ImagePlus, Loader2, X } from "lucide-react";
 import { CldUploadWidget } from "next-cloudinary";
 import toast from "react-hot-toast";
 
@@ -144,9 +145,11 @@ export default function InteriorGalleryPage() {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {images.map((img, idx) => (
               <div key={idx} className="relative group">
-                <img
+                <Image
                   src={img}
                   alt={`Interior ${idx + 1}`}
+                  width={320}
+                  height={128}
                   className="w-full h-32 object-cover rounded-lg border border-gray-200 dark:border-gray-700"
                 />
                 <button
@@ -166,7 +169,7 @@ export default function InteriorGalleryPage() {
           {images.length === 0 && (
             <div className="border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-lg p-8 text-center">
               <p className="text-gray-500 dark:text-gray-400">
-                Click "Add Image" to upload interior photos
+                Click Add Image to upload interior photos
               </p>
             </div>
           )}

@@ -46,7 +46,7 @@ export default function ContactPage() {
       });
 
       if (res.ok) {
-        setSubmitMessage("✓ Message saved successfully!");
+        setSubmitMessage("Message saved successfully!");
 
         // Still send to WhatsApp
         const textData = `*New Contact Inquiry*\n\n*Name:* ${fullName}\n*Email:* ${email}\n*Phone:* ${phone}\n*Interest:* ${subject}\n\n*Message:*\n${message}`;
@@ -66,12 +66,12 @@ export default function ContactPage() {
 
         setTimeout(() => setSubmitMessage(""), 3000);
       } else {
-        setSubmitMessage("✗ Failed to save message. Please try again.");
+        setSubmitMessage("Failed to save message. Please try again.");
         setTimeout(() => setSubmitMessage(""), 3000);
       }
     } catch (error) {
       console.error("Error submitting form:", error);
-      setSubmitMessage("✗ An error occurred. Please try again.");
+      setSubmitMessage("An error occurred. Please try again.");
       setTimeout(() => setSubmitMessage(""), 3000);
     } finally {
       setIsSubmitting(false);
@@ -287,7 +287,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-(--brand-blue) text-white font-bold text-lg px-8 py-4 rounded-xl hover:bg-(--brand-accent) disabled:bg-gray-400 disabled:cursor-not-allowed transition-all shadow-lg shadow-blue-500/30 transform hover:-translate-y-1 flex items-center justify-center gap-2"
+                  className="w-full bg-[var(--brand-blue)] text-white font-bold text-lg px-8 py-4 rounded-xl hover:bg-[var(--brand-accent)] disabled:bg-gray-400 disabled:cursor-not-allowed transition-all shadow-lg shadow-blue-500/30 transform hover:-translate-y-1 flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <>
@@ -300,7 +300,7 @@ export default function ContactPage() {
                 </button>
                 {submitMessage && (
                   <p
-                    className={`text-center font-medium ${submitMessage.includes("✓") ? "text-green-600" : "text-red-600"}`}
+                    className={`text-center font-medium ${submitMessage.includes("successfully") ? "text-green-600" : "text-red-600"}`}
                   >
                     {submitMessage}
                   </p>

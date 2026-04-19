@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { db } from "@/lib/prisma";
+
+export const dynamic = "force-dynamic";
 
 export async function DELETE(
   request: Request,
@@ -9,6 +12,10 @@ export async function DELETE(
     const { id } = await params;
 
     await db.query("DELETE FROM interior_gallery WHERE id = $1", [id]);
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/list");
+    revalidatePath("/interior");
 
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (error) {
@@ -35,7 +42,11 @@ export async function GET(
       return NextResponse.json({ error: "Gallery not found" }, { status: 404 });
     }
 
-    return NextResponse.json(result.rows[0]);
+    return NextResponse.json(result.rows[0], {
+      headers: {
+        "Cache-Control": "no-store",
+      },
+    });
   } catch (error) {
     console.error("Failed to fetch gallery:", error);
     return NextResponse.json(
@@ -79,6 +90,10 @@ export async function PUT(
     if (result.rows.length === 0) {
       return NextResponse.json({ error: "Gallery not found" }, { status: 404 });
     }
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/list");
+    revalidatePath("/interior");
 
     return NextResponse.json(
       { success: true, gallery: result.rows[0] },

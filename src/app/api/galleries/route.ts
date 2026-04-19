@@ -1,12 +1,19 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { db } from "@/lib/prisma";
+
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
     const result = await db.query(
       "SELECT * FROM interior_gallery ORDER BY created_at DESC",
     );
-    return NextResponse.json(result.rows);
+    return NextResponse.json(result.rows, {
+      headers: {
+        "Cache-Control": "no-store",
+      },
+    });
   } catch (error) {
     console.error("Failed to fetch galleries:", error);
     return NextResponse.json(
@@ -36,6 +43,10 @@ export async function POST(request: Request) {
 
     const result = await db.query(query, values);
     const gallery = result.rows[0];
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/list");
+    revalidatePath("/interior");
 
     return NextResponse.json({ success: true, gallery }, { status: 201 });
   } catch (error) {

@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { formatNaira } from "@/lib/formatters";
 import {
   MapPin,
@@ -82,10 +83,13 @@ export default function RealEstateFiltered({
     <div className="flex flex-col w-full min-h-screen transition-colors duration-300">
       {/* Hero Section */}
       <section className="relative h-[60vh] md:h-[70vh] w-full mb-16">
-        <img
+        <Image
           src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80"
           alt="Premium Real Estate"
-          className="w-full h-full object-cover"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-linear-to-r from-gray-900/90 to-gray-900/40"></div>
 
@@ -117,12 +121,12 @@ export default function RealEstateFiltered({
                 placeholder="Search by title or location..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+                className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
               />
             </div>
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center gap-2 px-6 py-3 bg-(--brand-blue) text-white rounded-xl font-bold hover:bg-blue-600 transition-colors"
+              className="flex items-center gap-2 px-6 py-3 bg-[var(--brand-blue)] text-white rounded-xl font-bold hover:bg-blue-600 transition-colors"
             >
               <Sliders className="w-5 h-5" />
               Filters
@@ -145,7 +149,7 @@ export default function RealEstateFiltered({
                       propertyType: e.target.value,
                     })
                   }
-                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
                 >
                   <option value="all">All Types</option>
                   <option value="house">House / Duplex</option>
@@ -167,7 +171,7 @@ export default function RealEstateFiltered({
                       bedrooms: e.target.value,
                     })
                   }
-                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
                 >
                   <option value="all">All</option>
                   <option value="1">1+</option>
@@ -191,7 +195,7 @@ export default function RealEstateFiltered({
                       bathrooms: e.target.value,
                     })
                   }
-                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
                 >
                   <option value="all">All</option>
                   <option value="1">1+</option>
@@ -215,7 +219,7 @@ export default function RealEstateFiltered({
                       minPrice: Number(e.target.value),
                     })
                   }
-                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
                 />
               </div>
 
@@ -233,7 +237,7 @@ export default function RealEstateFiltered({
                       maxPrice: Number(e.target.value),
                     })
                   }
-                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
                 />
               </div>
             </div>
@@ -261,30 +265,31 @@ export default function RealEstateFiltered({
                 className="bg-white dark:bg-gray-900 rounded-4xl overflow-hidden shadow-xl shadow-gray-200/50 dark:shadow-none group border border-gray-100 dark:border-gray-800 flex flex-col lg:hover:-translate-y-2 transition-transform duration-300"
               >
                 <div className="relative h-64 overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={property.images[0]}
                     alt={property.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover w-full h-full lg:group-hover:scale-110 transition-transform duration-500"
                   />
                   <div className="absolute top-4 left-4 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm text-gray-900 dark:text-gray-100 px-4 py-1.5 rounded-full text-sm font-bold shadow-md uppercase tracking-wider">
                     {property.propertyType}
                   </div>
-                  <div className="absolute top-4 right-4 bg-(--brand-blue) text-white px-4 py-1.5 rounded-full text-sm font-bold shadow-md uppercase tracking-wider">
+                  <div className="absolute top-4 right-4 bg-[var(--brand-blue)] text-white px-4 py-1.5 rounded-full text-sm font-bold shadow-md uppercase tracking-wider">
                     For Sale
                   </div>
                 </div>
 
                 <div className="p-8 flex flex-col grow">
                   <div className="flex items-center gap-2 text-gray-500 mb-3 text-sm font-medium">
-                    <MapPin className="w-4 h-4 text-(--brand-blue)" />
+                    <MapPin className="w-4 h-4 text-[var(--brand-blue)]" />
                     {property.location}
                   </div>
 
                   <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2 line-clamp-1">
                     {property.title}
                   </h2>
-                  <p className="text-3xl font-black text-(--brand-blue) mb-6">
+                  <p className="text-3xl font-black text-[var(--brand-blue)] mb-6">
                     {formatNaira(property.price)}
                   </p>
 
@@ -322,7 +327,7 @@ export default function RealEstateFiltered({
 
                   <Link
                     href={`/property/${property.id}`}
-                    className="block w-full text-center bg-gray-900 text-white py-4 rounded-xl font-bold hover:bg-(--brand-blue) transition-colors"
+                    className="block w-full text-center bg-gray-900 text-white py-4 rounded-xl font-bold hover:bg-[var(--brand-blue)] transition-colors"
                   >
                     View Details
                   </Link>

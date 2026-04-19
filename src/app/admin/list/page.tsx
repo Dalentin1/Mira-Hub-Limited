@@ -2,13 +2,31 @@
 
 import { formatNaira } from "@/lib/formatters";
 import Link from "next/link";
-import { PlusCircle, Pencil, Trash2, Image } from "lucide-react";
+import Image from "next/image";
+import { PlusCircle, Pencil, Trash2, Image as ImageIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
+interface Property {
+  id: string;
+  title: string;
+  location: string;
+  type: string;
+  price: number;
+  images: string[];
+}
+
+interface Gallery {
+  id: string;
+  title: string;
+  description: string;
+  image_count: number;
+  featured_image: string;
+}
+
 export default function AdminListingsPage() {
-  const [properties, setProperties] = useState<any[]>([]);
-  const [galleries, setGalleries] = useState<any[]>([]);
+  const [properties, setProperties] = useState<Property[]>([]);
+  const [galleries, setGalleries] = useState<Gallery[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<"properties" | "galleries">(
     "properties",
@@ -18,8 +36,8 @@ export default function AdminListingsPage() {
     const fetchData = async () => {
       try {
         const [propsRes, galleriesRes] = await Promise.all([
-          fetch("/api/properties"),
-          fetch("/api/galleries"),
+          fetch("/api/properties", { cache: "no-store" }),
+          fetch("/api/galleries", { cache: "no-store" }),
         ]);
 
         if (propsRes.ok) {
@@ -53,7 +71,7 @@ export default function AdminListingsPage() {
         </div>
         <Link
           href="/admin/add"
-          className="bg-(--brand-blue) text-white px-5 py-3 rounded-xl font-bold hover:bg-blue-600 transition-colors shadow-md shadow-blue-500/20 flex items-center gap-2"
+          className="bg-[var(--brand-blue)] text-white px-5 py-3 rounded-xl font-bold hover:bg-blue-600 transition-colors shadow-md shadow-blue-500/20 flex items-center gap-2"
         >
           <PlusCircle className="w-5 h-5" /> Add New Listing
         </Link>
@@ -63,15 +81,15 @@ export default function AdminListingsPage() {
       <div className="flex gap-4 border-b border-gray-200 dark:border-gray-800">
         <button
           onClick={() => setActiveTab("properties")}
-          className={`px-4 py-2 font-bold text-sm uppercase tracking-wider transition-colors ${activeTab === "properties" ? "text-(--brand-blue) border-b-2 border-(--brand-blue)" : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"}`}
+          className={`px-4 py-2 font-bold text-sm uppercase tracking-wider transition-colors ${activeTab === "properties" ? "text-[var(--brand-blue)] border-b-2 border-[var(--brand-blue)]" : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"}`}
         >
           Properties ({properties.length})
         </button>
         <button
           onClick={() => setActiveTab("galleries")}
-          className={`px-4 py-2 font-bold text-sm uppercase tracking-wider transition-colors flex items-center gap-2 ${activeTab === "galleries" ? "text-(--brand-blue) border-b-2 border-(--brand-blue)" : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"}`}
+          className={`px-4 py-2 font-bold text-sm uppercase tracking-wider transition-colors flex items-center gap-2 ${activeTab === "galleries" ? "text-[var(--brand-blue)] border-b-2 border-[var(--brand-blue)]" : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"}`}
         >
-          <Image className="w-4 h-4" /> Galleries ({galleries.length})
+          <ImageIcon className="w-4 h-4" /> Galleries ({galleries.length})
         </button>
       </div>
 
@@ -103,9 +121,11 @@ export default function AdminListingsPage() {
                     >
                       <td className="p-4 w-24">
                         <div className="w-20 h-20 rounded-xl overflow-hidden shadow-sm dark:shadow-none border border-gray-100 dark:border-gray-700">
-                          <img
+                          <Image
                             src={p.images[0]}
                             alt={p.title}
+                            width={80}
+                            height={80}
                             className="w-full h-full object-cover"
                           />
                         </div>
@@ -140,7 +160,7 @@ export default function AdminListingsPage() {
                         <div className="flex items-center justify-end gap-2">
                           <Link
                             href={`/admin/edit/${p.id}`}
-                            className="p-2 text-gray-400 dark:text-gray-500 hover:text-(--brand-blue) hover:bg-blue-50 dark:hover:bg-gray-800 rounded-lg transition-colors"
+                            className="p-2 text-gray-400 dark:text-gray-500 hover:text-[var(--brand-blue)] hover:bg-blue-50 dark:hover:bg-gray-800 rounded-lg transition-colors"
                             title="Edit Listing"
                           >
                             <Pencil className="w-5 h-5" />
@@ -156,10 +176,8 @@ export default function AdminListingsPage() {
                                   { method: "DELETE" },
                                 );
                                 if (res.ok) {
-                                  setProperties(
-                                    properties.filter(
-                                      (prop) => prop.id !== p.id,
-                                    ),
+                                  setProperties((current) =>
+                                    current.filter((prop) => prop.id !== p.id),
                                   );
                                   toast.success(
                                     "Listing deleted successfully!",
@@ -193,7 +211,7 @@ export default function AdminListingsPage() {
                       colSpan={5}
                       className="p-12 text-center text-gray-500 dark:text-gray-400 text-lg"
                     >
-                      No properties found. Click "Add New Listing" to get
+                      No properties found. Click Add New Listing to get
                       started.
                     </td>
                   </tr>
@@ -225,9 +243,11 @@ export default function AdminListingsPage() {
                     >
                       <td className="p-4 w-24">
                         <div className="w-20 h-20 rounded-xl overflow-hidden shadow-sm dark:shadow-none border border-gray-100 dark:border-gray-700">
-                          <img
+                          <Image
                             src={g.featured_image}
                             alt={g.title}
+                            width={80}
+                            height={80}
                             className="w-full h-full object-cover"
                           />
                         </div>
@@ -268,10 +288,8 @@ export default function AdminListingsPage() {
                                   { method: "DELETE" },
                                 );
                                 if (res.ok) {
-                                  setGalleries(
-                                    galleries.filter(
-                                      (gallery) => gallery.id !== g.id,
-                                    ),
+                                  setGalleries((current) =>
+                                    current.filter((gallery) => gallery.id !== g.id),
                                   );
                                   toast.success(
                                     "Gallery deleted successfully!",

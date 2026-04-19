@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import ProjectGalleryModal from "@/components/interior/ProjectGalleryModal";
 import { ZoomIn } from "lucide-react";
+import { normalizeImageList } from "@/lib/gallery";
 
 interface PropertyGalleryClientProps {
   images: string[];
@@ -12,8 +14,9 @@ interface PropertyGalleryClientProps {
 export default function PropertyGalleryClient({ images, title }: PropertyGalleryClientProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const normalizedImages = normalizeImageList(images);
 
-  if (!images || images.length <= 1) {
+  if (normalizedImages.length <= 1) {
     return null;
   }
 
@@ -22,14 +25,12 @@ export default function PropertyGalleryClient({ images, title }: PropertyGallery
     id: "property-gallery",
     title: title,
     description: "Property Image Gallery",
-    featured_image: images[0],
-    images: images,
+    featured_image: normalizedImages[0],
+    images: normalizedImages.slice(1),
   };
 
-  const handleImageClick = (idx: number) => {
-    // idx is the index from the slice(1) array.
-    // The grid renders images.slice(1), so idx 0 is images[1]
-    setSelectedIndex(idx + 1);
+  const handleImageClick = (index: number) => {
+    setSelectedIndex(index);
     setModalOpen(true);
   };
 
@@ -39,16 +40,20 @@ export default function PropertyGalleryClient({ images, title }: PropertyGallery
         Gallery
       </h2>
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-        {images.slice(1).map((img, idx) => (
+        {normalizedImages.slice(1).map((img, idx) => {
+          const imageIndex = idx + 1;
+          return (
           <div
             key={idx}
-            onClick={() => handleImageClick(idx)}
+            onClick={() => handleImageClick(imageIndex)}
             className="h-48 rounded-2xl overflow-hidden shadow-sm border dark:border-gray-800 cursor-pointer relative group"
           >
-            <img
+            <Image
               src={img}
-              alt={`${title} detail ${idx + 1}`}
-              className="w-full h-full object-cover lg:group-hover:scale-110 transition-transform duration-500"
+              alt={`${title} detail ${imageIndex + 1}`}
+              fill
+              sizes="(max-width: 768px) 50vw, 33vw"
+              className="object-cover lg:group-hover:scale-110 transition-transform duration-500"
             />
             
             {/* Overlay that appears on hover to hint it's clickable */}
@@ -58,16 +63,19 @@ export default function PropertyGalleryClient({ images, title }: PropertyGallery
               </span>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Render the full-screen modal separately */}
-      <ProjectGalleryModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        gallery={galleryData}
-        initialIndex={selectedIndex}
-      />
+      {modalOpen && (
+        <ProjectGalleryModal
+          isOpen={true}
+          onClose={() => setModalOpen(false)}
+          gallery={galleryData}
+          initialIndex={selectedIndex}
+        />
+      )}
     </div>
   );
 }

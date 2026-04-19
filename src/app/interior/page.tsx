@@ -1,7 +1,8 @@
 "use client";
 
-import { Paintbrush, Ruler, Sparkles, Move, CheckCircle2 } from "lucide-react";
+import { Paintbrush, Ruler, Sparkles, Move } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import ProjectGalleryModal from "@/components/interior/ProjectGalleryModal";
 import InlineGallery from "@/components/interior/InlineGallery";
@@ -73,17 +74,20 @@ export default function InteriorDecorationPage() {
     <div className="flex flex-col w-full min-h-screen pb-24 transition-colors duration-300">
       {/* Hero Section */}
       <section className="relative h-[60vh] md:h-[70vh] w-full">
-        <img
+        <Image
           src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1920&q=80"
           alt="Luxury living room interior design"
-          className="w-full h-full object-cover"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-linear-to-r from-gray-900/90 to-gray-900/40"></div>
 
         <div className="absolute inset-0 flex items-center">
           <div className="container mx-auto px-4">
             <div className="max-w-2xl text-white">
-              <div className="inline-block bg-(--brand-brown) px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider mb-6 animate-fade-in-up">
+              <div className="inline-block bg-[var(--brand-brown)] px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider mb-6 animate-fade-in-up">
                 Premium Interior Design
               </div>
               <h1 className="text-5xl md:text-7xl font-bold mb-6 drop-shadow-md animate-fade-in-up delay-100">
@@ -96,7 +100,7 @@ export default function InteriorDecorationPage() {
               </p>
               <Link
                 href="/contact"
-                className="inline-block bg-(--brand-brown) text-white font-bold px-8 py-4 rounded-xl hover:bg-orange-800 transition-colors shadow-lg animate-fade-in-up delay-300"
+                className="inline-block bg-[var(--brand-brown)] text-white font-bold px-8 py-4 rounded-xl hover:bg-orange-800 transition-colors shadow-lg animate-fade-in-up delay-300"
               >
                 Book a Consultation
               </Link>
@@ -120,7 +124,7 @@ export default function InteriorDecorationPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="bg-white dark:bg-gray-900 p-8 rounded-[2xl] shadow-sm dark:shadow-none border border-gray-100 dark:border-gray-800 lg:hover:-translate-y-2 transition-transform duration-300">
-            <div className="w-14 h-14 bg-orange-50 rounded-2xl flex items-center justify-center text-(--brand-brown) mb-6">
+            <div className="w-14 h-14 bg-orange-50 rounded-2xl flex items-center justify-center text-[var(--brand-brown)] mb-6">
               <Ruler className="w-7 h-7" />
             </div>
             <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">
@@ -133,7 +137,7 @@ export default function InteriorDecorationPage() {
           </div>
 
           <div className="bg-white dark:bg-gray-900 p-8 rounded-[2xl] shadow-sm dark:shadow-none border border-gray-100 dark:border-gray-800 lg:hover:-translate-y-2 transition-transform duration-300">
-            <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-(--brand-blue) mb-6">
+            <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-[var(--brand-blue)] mb-6">
               <Sparkles className="w-7 h-7" />
             </div>
             <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">
@@ -205,9 +209,11 @@ export default function InteriorDecorationPage() {
                   onClick={() => setSelectedGallery(gallery)}
                   className="h-80 cursor-pointer rounded-[2xl] overflow-hidden group relative"
                 >
-                  <img
+                  <Image
                     src={gallery.featured_image}
                     alt={gallery.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="w-full h-full object-cover lg:group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-gray-900/80 via-transparent to-transparent"></div>
@@ -233,12 +239,14 @@ export default function InteriorDecorationPage() {
       </section>
 
       {/* Render the full-screen modal separately */}
-      <ProjectGalleryModal 
-        isOpen={!!fullScreenData} 
-        onClose={() => setFullScreenData(null)} 
-        gallery={fullScreenData?.gallery || null} 
-        initialIndex={fullScreenData?.index || 0}
-      />
+      {fullScreenData && (
+        <ProjectGalleryModal 
+          isOpen={true} 
+          onClose={() => setFullScreenData(null)} 
+          gallery={fullScreenData.gallery} 
+          initialIndex={fullScreenData.index}
+        />
+      )}
     </div>
   );
 }

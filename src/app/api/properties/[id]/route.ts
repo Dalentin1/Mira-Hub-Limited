@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { db } from "@/lib/prisma";
+
+export const dynamic = "force-dynamic";
 
 export async function DELETE(
   request: Request,
@@ -9,6 +12,13 @@ export async function DELETE(
     const { id } = await params;
 
     await db.query("DELETE FROM property WHERE id = $1", [id]);
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/list");
+    revalidatePath("/admin/properties/list");
+    revalidatePath("/airbnb");
+    revalidatePath("/real-estate");
+    revalidatePath(`/property/${id}`);
 
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (error) {
@@ -59,7 +69,11 @@ export async function GET(
       updatedAt: row.updated_at,
     };
 
-    return NextResponse.json(transformedRow);
+    return NextResponse.json(transformedRow, {
+      headers: {
+        "Cache-Control": "no-store",
+      },
+    });
   } catch (error) {
     console.error("Failed to fetch property", error);
     return NextResponse.json(
@@ -152,6 +166,13 @@ export async function PUT(
       createdAt: row.created_at,
       updatedAt: row.updated_at,
     };
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/list");
+    revalidatePath("/admin/properties/list");
+    revalidatePath("/airbnb");
+    revalidatePath("/real-estate");
+    revalidatePath(`/property/${id}`);
 
     return NextResponse.json(
       { success: true, property: transformedRow },

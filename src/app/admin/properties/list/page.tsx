@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { Trash2, Edit, Eye, Plus, Loader2, Search, X } from "lucide-react";
 import toast from "react-hot-toast";
 
@@ -17,6 +19,7 @@ interface Property {
 }
 
 export default function PropertiesListPage() {
+  const router = useRouter();
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
@@ -32,7 +35,7 @@ export default function PropertiesListPage() {
   async function fetchProperties() {
     try {
       setLoading(true);
-      const res = await fetch("/api/properties");
+      const res = await fetch("/api/properties", { cache: "no-store" });
       const data = await res.json();
       setProperties(data);
     } catch (error) {
@@ -48,7 +51,8 @@ export default function PropertiesListPage() {
       setDeleting(id);
       const res = await fetch(`/api/properties/${id}`, { method: "DELETE" });
       if (res.ok) {
-        setProperties(properties.filter((p) => p.id !== id));
+        setProperties((current) => current.filter((p) => p.id !== id));
+        router.refresh();
         toast.success("Property deleted successfully!");
       } else {
         toast.error("Failed to delete property");
@@ -83,7 +87,7 @@ export default function PropertiesListPage() {
           </div>
           <Link
             href="/admin/add"
-            className="bg-(--brand-blue) text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-blue-600 transition"
+            className="bg-[var(--brand-blue)] text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-blue-600 transition"
           >
             <Plus className="w-5 h-5" />
             Add Property
@@ -99,7 +103,7 @@ export default function PropertiesListPage() {
               placeholder="Search by title or location..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+              className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
             />
           </div>
         </div>
@@ -148,7 +152,7 @@ export default function PropertiesListPage() {
         {/* Properties Table */}
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <Loader2 className="w-8 h-8 animate-spin text-(--brand-blue)" />
+            <Loader2 className="w-8 h-8 animate-spin text-[var(--brand-blue)]" />
           </div>
         ) : filteredProperties.length === 0 ? (
           <div className="bg-white dark:bg-gray-800 rounded-xl p-12 text-center border border-gray-100 dark:border-gray-800">
@@ -158,9 +162,9 @@ export default function PropertiesListPage() {
             {!searchQuery && (
               <Link
                 href="/admin/add"
-                className="text-(--brand-blue) font-bold mt-2 inline-block"
+                className="text-[var(--brand-blue)] font-bold mt-2 inline-block"
               >
-                Create your first listing →
+                Create your first listing &rarr;
               </Link>
             )}
           </div>
@@ -198,10 +202,11 @@ export default function PropertiesListPage() {
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
                         {property.images.length > 0 && (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
+                          <Image
                             src={property.images[0]}
                             alt={property.title}
+                            width={48}
+                            height={48}
                             className="w-12 h-12 rounded-lg object-cover"
                           />
                         )}
@@ -224,7 +229,11 @@ export default function PropertiesListPage() {
                       {property.location}
                     </td>
                     <td className="px-6 py-4 font-bold text-gray-900 dark:text-gray-100">
-                      ₦{property.price.toLocaleString()}
+                      {property.price.toLocaleString("en-NG", {
+                        style: "currency",
+                        currency: "NGN",
+                        maximumFractionDigits: 0,
+                      })}
                     </td>
                     <td className="px-6 py-4">
                       <span
@@ -256,7 +265,7 @@ export default function PropertiesListPage() {
                           <Eye className="w-5 h-5" />
                         </Link>
                         <button
-                          onClick={() => deleteProperty(property.id)}
+                          onClick={() => setShowDeleteConfirm(property.id)}
                           disabled={deleting === property.id}
                           className="p-2 hover:bg-red-100 text-red-600 rounded-lg transition disabled:opacity-50"
                           title="Delete"

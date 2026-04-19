@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Home, List, PlusCircle, Image, LogOut, X, Menu } from "lucide-react";
+import { Home, List, PlusCircle, Image as ImageIcon, LogOut, X, Menu } from "lucide-react";
 import { useState } from "react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useClerk } from "@clerk/nextjs";
@@ -31,7 +31,7 @@ export default function AdminLayout({
       >
         <div className="p-6 border-b border-gray-800 flex justify-between items-center">
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 bg-(--brand-blue) rounded-lg flex items-center justify-center text-white font-bold text-sm">
+            <div className="w-8 h-8 bg-[var(--brand-blue)] rounded-lg flex items-center justify-center text-white font-bold text-sm">
               MH
             </div>
             <div>
@@ -80,7 +80,7 @@ export default function AdminLayout({
             onClick={() => setIsMobileMenuOpen(false)}
             className="flex items-center gap-3 px-4 py-3 hover:bg-gray-800 rounded-xl text-gray-300 font-medium transition-colors"
           >
-            <Image className="w-5 h-5 text-gray-400" /> Interior Gallery
+            <ImageIcon className="w-5 h-5 text-gray-400" /> Interior Gallery
           </Link>
         </nav>
 
@@ -99,7 +99,7 @@ export default function AdminLayout({
         {/* Mobile Header */}
         <header className="md:hidden bg-gray-900 text-white p-4 flex justify-between items-center sticky top-0 z-30 shadow-md">
           <div className="font-bold text-lg flex items-center gap-2">
-            <div className="w-8 h-8 bg-(--brand-blue) rounded-lg flex items-center justify-center text-white font-bold text-sm">
+            <div className="w-8 h-8 bg-[var(--brand-blue)] rounded-lg flex items-center justify-center text-white font-bold text-sm">
               MH
             </div>
             Admin

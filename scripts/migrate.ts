@@ -1,13 +1,15 @@
-const { Pool } = require("pg");
-const fs = require("fs");
-const path = require("path");
-require("dotenv").config({ path: ".env.local" });
+import fs from "node:fs";
+import path from "node:path";
+import dotenv from "dotenv";
+import { Pool } from "pg";
+
+dotenv.config({ path: ".env.local" });
 
 async function runMigrations() {
   const connectionString = process.env.DATABASE_URL;
 
   if (!connectionString) {
-    console.error("✗ DATABASE_URL not found in environment");
+    console.error("DATABASE_URL not found in environment");
     process.exit(1);
   }
 
@@ -24,10 +26,10 @@ async function runMigrations() {
 
     console.log("Running migrations...");
     await pool.query(migrationSQL);
-    console.log("✓ Migrations completed successfully!");
+    console.log("Migrations completed successfully.");
     process.exit(0);
   } catch (error) {
-    console.error("✗ Migration failed:", error);
+    console.error("Migration failed:", error);
     process.exit(1);
   } finally {
     await pool.end();

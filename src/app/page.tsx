@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from "next/image";
 import { Building, Plane, Home, ShieldCheck, Star } from 'lucide-react';
 import { HeroCarousel } from '@/components/home/HeroCarousel';
 
@@ -85,7 +86,13 @@ export default function Home_Page() {
                   </div>
                 </div>
                 {/* Fallback image if user photo is not available immediately */}
-                <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=1669&q=80" alt="Professional Business Woman" className="object-cover w-full h-full" />
+                <Image
+                  src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=1669&q=80"
+                  alt="Professional business portrait"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
               </div>
             </div>
 
@@ -146,7 +153,7 @@ export default function Home_Page() {
                   <Star className="fill-current w-5 h-5" />
                   <Star className="fill-current w-5 h-5" />
                 </div>
-                <p className="text-gray-300 italic mb-8 h-24">"{t.text}"</p>
+                <p className="text-gray-300 italic mb-8 h-24">&ldquo;{t.text}&rdquo;</p>
                 <div>
                   <p className="font-bold text-lg text-white">{t.name}</p>
                   <p className="text-sm text-[var(--brand-accent)]">{t.role}</p>

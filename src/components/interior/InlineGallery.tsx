@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { X } from "lucide-react";
+import { getGalleryImages } from "@/lib/gallery";
 
 interface Gallery {
   id: string;
@@ -20,7 +22,7 @@ interface InlineGalleryProps {
 export default function InlineGallery({ gallery, onClose, onExpand }: InlineGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const allImages = [gallery.featured_image, ...(gallery.images || [])];
+  const allImages = getGalleryImages(gallery.featured_image, gallery.images);
   const currentImage = allImages[activeIndex];
 
   return (
@@ -48,10 +50,12 @@ export default function InlineGallery({ gallery, onClose, onExpand }: InlineGall
           </button>
         </div>
 
-        <img
+        <Image
           src={currentImage}
           alt={gallery.title}
-          className="w-full h-full object-cover lg:group-hover:scale-105 transition-transform duration-700"
+          fill
+          sizes="100vw"
+          className="object-cover lg:group-hover:scale-105 transition-transform duration-700"
         />
         <div className="absolute inset-0 bg-black/0 lg:group-hover:bg-black/20 font-bold transition-all flex items-center justify-center">
              <span className="opacity-0 lg:group-hover:opacity-100 text-white bg-black/60 px-4 py-2 rounded-full backdrop-blur-md transition-opacity">
@@ -73,10 +77,12 @@ export default function InlineGallery({ gallery, onClose, onExpand }: InlineGall
                   : "border-transparent opacity-50 lg:hover:opacity-100"
               }`}
             >
-              <img
+              <Image
                 src={img}
                 alt={`Thumbnail ${idx + 1}`}
-                className="w-full h-full object-cover"
+                fill
+                sizes="160px"
+                className="object-cover"
               />
               {activeIndex === idx && (
                 <div className="absolute inset-x-0 bottom-0 h-1 bg-[var(--brand-brown)]"></div>

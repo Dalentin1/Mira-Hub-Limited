@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import {
   Plane,
   Calendar,
@@ -9,7 +10,6 @@ import {
   CheckCircle2,
   Loader2,
 } from "lucide-react";
-import Link from "next/link";
 
 export default function TicketingPage() {
   const [formData, setFormData] = useState({
@@ -65,7 +65,7 @@ export default function TicketingPage() {
       });
 
       if (res.ok) {
-        setSubmitMessage("✓ Request saved successfully!");
+        setSubmitMessage("Request saved successfully!");
 
         // Still send to WhatsApp
         const textData = `*Flight Booking Request*\n\n*Name:* ${name}\n*Email:* ${email}\n*Phone:* ${phone}\n\n*From:* ${flyingFrom}\n*To:* ${flyingTo}\n*Departure:* ${departureDate}\n*Return:* ${returnDate || "One Way"}\n*Passengers:* ${passengers}\n*Class:* ${flightClass}`;
@@ -88,12 +88,12 @@ export default function TicketingPage() {
 
         setTimeout(() => setSubmitMessage(""), 3000);
       } else {
-        setSubmitMessage("✗ Failed to save request. Please try again.");
+        setSubmitMessage("Failed to save request. Please try again.");
         setTimeout(() => setSubmitMessage(""), 3000);
       }
     } catch (error) {
       console.error("Error submitting form:", error);
-      setSubmitMessage("✗ An error occurred. Please try again.");
+      setSubmitMessage("An error occurred. Please try again.");
       setTimeout(() => setSubmitMessage(""), 3000);
     } finally {
       setIsSubmitting(false);
@@ -104,17 +104,20 @@ export default function TicketingPage() {
     <div className="flex flex-col w-full min-h-screen pb-24 transition-colors duration-300">
       {/* Hero Section */}
       <section className="relative h-[60vh] md:h-[70vh] w-full">
-        <img
+        <Image
           src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1920&q=80"
           alt="Airplane in the sky"
-          className="w-full h-full object-cover"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-linear-to-r from-gray-900/90 to-gray-900/40"></div>
 
         <div className="absolute inset-0 flex items-center">
           <div className="container mx-auto px-4">
             <div className="max-w-2xl text-white">
-              <div className="inline-block bg-(--brand-accent) px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider mb-6 animate-fade-in-up">
+              <div className="inline-block bg-[var(--brand-accent)] px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider mb-6 animate-fade-in-up">
                 Premium Flight Reservations
               </div>
               <h1 className="text-5xl md:text-7xl font-bold mb-6 drop-shadow-md animate-fade-in-up delay-100">
@@ -133,7 +136,7 @@ export default function TicketingPage() {
       <section className="container mx-auto px-4 mt-12 md:-mt-24 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Booking Form Card */}
-          <div className="lg:col-span-2 bg-white dark:bg-gray-900 p-8 md:p-12 rounded- shadow-2xl shadow-gray-200/50 dark:shadow-none border border-gray-100 dark:border-gray-800">
+          <div className="lg:col-span-2 bg-white dark:bg-gray-900 p-8 md:p-12 rounded-[2rem] shadow-2xl shadow-gray-200/50 dark:shadow-none border border-gray-100 dark:border-gray-800">
             <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8">
               Request a Flight Route
             </h2>
@@ -152,7 +155,7 @@ export default function TicketingPage() {
                     onChange={handleChange}
                     required
                     placeholder="Your full name"
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-(--brand-blue) focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)] focus:border-transparent transition-all"
                   />
                 </div>
                 <div className="space-y-2">
@@ -166,7 +169,7 @@ export default function TicketingPage() {
                     onChange={handleChange}
                     required
                     placeholder="your@email.com"
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-(--brand-blue) focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)] focus:border-transparent transition-all"
                   />
                 </div>
                 <div className="space-y-2">
@@ -180,7 +183,7 @@ export default function TicketingPage() {
                     onChange={handleChange}
                     required
                     placeholder="+234..."
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-(--brand-blue) focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)] focus:border-transparent transition-all"
                   />
                 </div>
               </div>
@@ -189,7 +192,7 @@ export default function TicketingPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-sm font-bold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-(--brand-blue)" /> Flying
+                    <MapPin className="w-4 h-4 text-[var(--brand-blue)]" /> Flying
                     From
                   </label>
                   <input
@@ -199,12 +202,12 @@ export default function TicketingPage() {
                     onChange={handleChange}
                     required
                     placeholder="e.g. Lagos (LOS)"
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-(--brand-blue) focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)] focus:border-transparent transition-all"
                   />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-bold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-(--brand-blue)" /> Flying To
+                    <MapPin className="w-4 h-4 text-[var(--brand-blue)]" /> Flying To
                   </label>
                   <input
                     type="text"
@@ -213,7 +216,7 @@ export default function TicketingPage() {
                     onChange={handleChange}
                     required
                     placeholder="e.g. London (LHR)"
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-(--brand-blue) focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)] focus:border-transparent transition-all"
                   />
                 </div>
               </div>
@@ -221,7 +224,7 @@ export default function TicketingPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-sm font-bold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-(--brand-blue)" />{" "}
+                    <Calendar className="w-4 h-4 text-[var(--brand-blue)]" />{" "}
                     Departure Date
                   </label>
                   <input
@@ -230,12 +233,12 @@ export default function TicketingPage() {
                     value={formData.departureDate}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-(--brand-blue) focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)] focus:border-transparent transition-all"
                   />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-bold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-(--brand-blue)" /> Return
+                    <Calendar className="w-4 h-4 text-[var(--brand-blue)]" /> Return
                     Date (Optional)
                   </label>
                   <input
@@ -243,7 +246,7 @@ export default function TicketingPage() {
                     name="returnDate"
                     value={formData.returnDate}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-(--brand-blue) focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)] focus:border-transparent transition-all"
                   />
                 </div>
               </div>
@@ -251,14 +254,14 @@ export default function TicketingPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-sm font-bold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-                    <Users className="w-4 h-4 text-(--brand-blue)" /> Passengers
+                    <Users className="w-4 h-4 text-[var(--brand-blue)]" /> Passengers
                   </label>
                   <select
                     name="passengers"
                     value={formData.passengers}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-(--brand-blue) focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)] focus:border-transparent transition-all"
                   >
                     <option>1 Adult</option>
                     <option>2 Adults</option>
@@ -274,7 +277,7 @@ export default function TicketingPage() {
                     value={formData.flightClass}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-(--brand-blue) focus:border-transparent transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)] focus:border-transparent transition-all"
                   >
                     <option>Economy</option>
                     <option>Business</option>
@@ -287,7 +290,7 @@ export default function TicketingPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-gray-900 text-white font-bold text-lg px-8 py-4 rounded-xl hover:bg-(--brand-blue) disabled:bg-gray-600 disabled:cursor-not-allowed transition-all shadow-lg shadow-gray-900/20 flex items-center justify-center gap-2"
+                  className="w-full bg-gray-900 text-white font-bold text-lg px-8 py-4 rounded-xl hover:bg-[var(--brand-blue)] disabled:bg-gray-600 disabled:cursor-not-allowed transition-all shadow-lg shadow-gray-900/20 flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <>
@@ -302,7 +305,7 @@ export default function TicketingPage() {
                 </button>
                 {submitMessage && (
                   <p
-                    className={`text-center font-medium mt-3 ${submitMessage.includes("✓") ? "text-green-600" : "text-red-600"}`}
+                    className={`text-center font-medium mt-3 ${submitMessage.includes("successfully") ? "text-green-600" : "text-red-600"}`}
                   >
                     {submitMessage}
                   </p>
@@ -317,7 +320,7 @@ export default function TicketingPage() {
 
           {/* Right Column (Info) */}
           <div className="space-y-8 mt-12 md:mt-0">
-            <div className="bg-(--brand-blue) text-white p-8 rounded-4xl shadow-xl">
+            <div className="bg-[var(--brand-blue)] text-white p-8 rounded-4xl shadow-xl">
               <h3 className="text-2xl font-bold mb-6">Why Book With Us?</h3>
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">

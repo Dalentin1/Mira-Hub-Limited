@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { formatNaira } from "@/lib/formatters";
 import { MapPin, Users, BedDouble, Bath, Search, Sliders } from "lucide-react";
 
@@ -77,7 +78,7 @@ export default function AirbnbFiltered({
 
   return (
     <div className="flex flex-col w-full min-h-screen pt-20 transition-colors duration-300">
-      <section className="bg-(--brand-blue) text-white py-24 mb-16">
+      <section className="bg-[var(--brand-blue)] text-white py-24 mb-16">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-5xl md:text-6xl font-bold mb-6">
             Premium Airbnb Services
@@ -100,12 +101,12 @@ export default function AirbnbFiltered({
                 placeholder="Search by title or location..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+                className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
               />
             </div>
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center gap-2 px-6 py-3 bg-(--brand-blue) text-white rounded-xl font-bold hover:bg-orange-700 transition-colors"
+              className="flex items-center gap-2 px-6 py-3 bg-[var(--brand-blue)] text-white rounded-xl font-bold hover:bg-orange-700 transition-colors"
             >
               <Sliders className="w-5 h-5" />
               Filters
@@ -129,7 +130,7 @@ export default function AirbnbFiltered({
                       minPrice: Number(e.target.value),
                     })
                   }
-                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
                 />
               </div>
 
@@ -147,7 +148,7 @@ export default function AirbnbFiltered({
                       maxPrice: Number(e.target.value),
                     })
                   }
-                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
                 />
               </div>
 
@@ -164,7 +165,7 @@ export default function AirbnbFiltered({
                       guests: Number(e.target.value),
                     })
                   }
-                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
                 >
                   <option value="0">Any</option>
                   <option value="1">1+</option>
@@ -188,7 +189,7 @@ export default function AirbnbFiltered({
                       bedrooms: e.target.value,
                     })
                   }
-                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
                 >
                   <option value="all">All</option>
                   <option value="1">1+</option>
@@ -210,7 +211,7 @@ export default function AirbnbFiltered({
                       bathrooms: e.target.value,
                     })
                   }
-                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-(--brand-blue)"
+                  className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
                 >
                   <option value="all">All</option>
                   <option value="1">1+</option>
@@ -242,10 +243,11 @@ export default function AirbnbFiltered({
                 className="bg-white dark:bg-gray-900 rounded-4xl overflow-hidden shadow-xl shadow-gray-200/50 dark:shadow-none group border border-gray-100 dark:border-gray-800 flex flex-col lg:hover:-translate-y-2 transition-transform duration-300"
               >
                 <div className="relative h-64 overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={property.images[0]}
                     alt={property.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover w-full h-full lg:group-hover:scale-110 transition-transform duration-500"
                   />
                   <div className="absolute top-4 right-4 bg-yellow-400 text-gray-900 px-4 py-1.5 rounded-full text-sm font-bold shadow-md tracking-wider flex items-center gap-1">
@@ -255,7 +257,7 @@ export default function AirbnbFiltered({
 
                 <div className="p-8 flex flex-col grow">
                   <div className="flex items-center gap-2 text-gray-500 mb-3 text-sm font-medium">
-                    <MapPin className="w-4 h-4 text-(--brand-blue)" />
+                    <MapPin className="w-4 h-4 text-[var(--brand-blue)]" />
                     {property.location}
                   </div>
 
@@ -263,7 +265,7 @@ export default function AirbnbFiltered({
                     {property.title}
                   </h2>
                   <div className="flex items-baseline gap-1 mb-6">
-                    <p className="text-3xl font-black text-(--brand-blue)">
+                    <p className="text-3xl font-black text-[var(--brand-blue)]">
                       {formatNaira(property.price)}
                     </p>
                     <span className="text-gray-500 dark:text-gray-400 font-medium">
@@ -293,7 +295,7 @@ export default function AirbnbFiltered({
 
                   <Link
                     href={`/property/${property.id}`}
-                    className="block w-full text-center bg-gray-900 text-white py-4 rounded-xl font-bold hover:bg-(--brand-blue) transition-colors"
+                    className="block w-full text-center bg-gray-900 text-white py-4 rounded-xl font-bold hover:bg-[var(--brand-blue)] transition-colors"
                   >
                     View Availability & Details
                   </Link>

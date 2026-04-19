@@ -2,6 +2,7 @@ import { db } from "@/lib/prisma";
 import { formatNaira } from "@/lib/formatters";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import {
   MapPin,
   BedDouble,
@@ -13,6 +14,9 @@ import {
   Phone,
 } from "lucide-react";
 import PropertyGalleryClient from "@/components/property/PropertyGalleryClient";
+import { normalizeImageList } from "@/lib/gallery";
+
+export const dynamic = "force-dynamic";
 
 export default async function PropertyDetailPage({
   params,
@@ -36,16 +40,20 @@ export default async function PropertyDetailPage({
   }
 
   const isAirbnb = property.type === "airbnb";
+  const propertyImages = normalizeImageList(property.images ?? []);
 
   return (
     <div className="flex flex-col w-full min-h-screen pb-24">
       {/* Back Navigation & Hero Image */}
       <section className="relative h-[60vh] md:h-[70vh] w-full">
-        {property.images && property.images.length > 0 && (
-          <img
-            src={property.images[0]}
+        {propertyImages.length > 0 && (
+          <Image
+            src={propertyImages[0]}
             alt={property.title || "Property image"}
-            className="w-full h-full object-cover"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
         )}
         <div className="absolute inset-0 bg-linear-to-t from-gray-900 via-transparent to-transparent"></div>
@@ -62,7 +70,7 @@ export default async function PropertyDetailPage({
 
         <div className="absolute bottom-0 left-0 w-full p-6 md:p-12 text-white">
           <div className="container mx-auto">
-            <div className="inline-block bg- px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider mb-4">
+            <div className="inline-block bg-[var(--brand-blue)] px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider mb-4">
               {isAirbnb
                 ? "Premium Short-Let"
                 : property.property_type?.replace("-", " ")}
@@ -71,7 +79,7 @@ export default async function PropertyDetailPage({
               {property.title}
             </h1>
             <div className="flex items-center gap-2 text-gray-200 dark:text-gray-300 text-lg md:text-xl font-medium drop-shadow-md">
-              <MapPin className="w-6 h-6 text-" /> {property.location}
+              <MapPin className="w-6 h-6 text-[var(--brand-blue)]" /> {property.location}
             </div>
           </div>
         </div>
@@ -86,25 +94,25 @@ export default async function PropertyDetailPage({
             <div className="bg-white dark:bg-gray-900 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800 flex flex-wrap gap-8 justify-between items-center text-gray-600 dark:text-gray-300 font-medium">
               {property.bedrooms && (
                 <div className="flex flex-col items-center gap-2">
-                  <BedDouble className="w-8 h-8 text-" />
+                  <BedDouble className="w-8 h-8 text-[var(--brand-blue)]" />
                   <span>{property.bedrooms} Bedrooms</span>
                 </div>
               )}
               {property.bathrooms && (
                 <div className="flex flex-col items-center gap-2">
-                  <Bath className="w-8 h-8 text-" />
+                  <Bath className="w-8 h-8 text-[var(--brand-blue)]" />
                   <span>{property.bathrooms} Bathrooms</span>
                 </div>
               )}
               {property.area && (
                 <div className="flex flex-col items-center gap-2">
-                  <Maximize className="w-8 h-8 text-" />
+                  <Maximize className="w-8 h-8 text-[var(--brand-blue)]" />
                   <span>{property.area} Area</span>
                 </div>
               )}
               {property.guests && (
                 <div className="flex flex-col items-center gap-2">
-                  <CalendarHeart className="w-8 h-8 text-" />
+                  <CalendarHeart className="w-8 h-8 text-[var(--brand-blue)]" />
                   <span>Up to {property.guests} Guests</span>
                 </div>
               )}
@@ -141,9 +149,9 @@ export default async function PropertyDetailPage({
             </div>
 
             {/* Image Gallery */}
-            {property.images && property.images.length > 1 && (
+            {propertyImages.length > 1 && (
               <PropertyGalleryClient 
-                images={property.images} 
+                images={propertyImages} 
                 title={property.title} 
               />
             )}
@@ -184,10 +192,10 @@ export default async function PropertyDetailPage({
                       href={doc}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl hover:bg- hover:text-white transition-colors group"
+                      className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl hover:bg-[var(--brand-blue)] hover:text-white transition-colors group"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg- group-hover:bg-white text-white group-hover:text- rounded-xl flex items-center justify-center font-bold transition-colors">
+                        <div className="w-10 h-10 bg-[var(--brand-blue)] group-hover:bg-white text-white group-hover:text-[var(--brand-blue)] rounded-xl flex items-center justify-center font-bold transition-colors">
                           PDF
                         </div>
                         <span className="font-bold text-gray-900 dark:text-gray-100 group-hover:text-white transition-colors">
@@ -222,7 +230,7 @@ export default async function PropertyDetailPage({
                 {isAirbnb ? "Nightly Rate" : "Asking Price"}
               </p>
               <div className="flex items-baseline gap-2 mb-8">
-                <p className="text-4xl font-black text-">
+                <p className="text-4xl font-black text-[var(--brand-blue)]">
                   {formatNaira(property.price)}
                 </p>
                 {isAirbnb && (

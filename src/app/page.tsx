@@ -74,8 +74,8 @@ export default function Home_Page() {
       <section className="py-24 relative overflow-hidden">
         <div className="container mx-auto px-4 relative z-10">
           <div className="flex flex-col lg:flex-row items-center gap-16">
-            <div className="lg:w-1/2">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl h-[500px]">
+            <div className="w-full lg:w-1/2">
+              <div className="relative w-full max-w-2xl mx-auto rounded-3xl overflow-hidden shadow-2xl h-[360px] sm:h-[420px] lg:h-[500px]">
                 <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent z-10 flex items-end p-8">
                   <div className="text-white">
                     <div className="flex items-center gap-3 mb-2">
